@@ -33,6 +33,13 @@ body {
 /* ===== LAYOUT ===== */
 .container { display: none; min-height: 100vh; min-height: 100dvh; }
 .container.visible { display: flex; }
+/* schermi larghi (iMac di 42): sidebar 300 + main 1180 = 1480px e a destra restava vuoto.
+   Zoom moderato (oltre 1.25 il testo diventava enorme sul 27") e il main si allarga per il resto */
+@media (min-width: 1680px) {
+  .container { --z: 1.13; zoom: var(--z); min-height: calc(100dvh / var(--z)); }
+  .container .main-content { max-width: none; }   /* .container: layout.css arriva dopo e rimetteva i 1180px */
+}
+@media (min-width: 1920px) { .container { --z: 1.25; } }
 
 /* ===== BOOT ANIMATIONS ===== */
 @keyframes glitch-in {
