@@ -457,8 +457,7 @@
 /* ===== RITMO DEI TITOLI DI SEZIONE =====
    Ogni titolo /// o // ha lo stesso spazio: --title-above dal contenuto sopra, --title-below dal contenuto
    sotto, come nella sidebar (/// code, /// oracle), su desktop e mobile. Misurati sul contenuto visibile,
-   non sui box: alcuni valori compensano padding e line-height dei blocchi vicini. Il titolo di selected work
-   (desktop) sta in css/planets.css. */
+   non sui box: alcuni valori compensano padding e line-height dei blocchi vicini. */
 :root { --title-above: 28px; --title-below: 14px; }
 .sections-header-col { margin-bottom: var(--title-below); }
 .sections-header-col.display-header { margin-bottom: calc(var(--title-below) - 7px); }   /* + line-height delle righe sotto */

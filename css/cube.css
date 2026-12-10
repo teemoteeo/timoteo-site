@@ -225,7 +225,7 @@ html.intro .sidebar-cube, .sidebar-cube.flying { will-change: transform; }
    (js/boot.js). Prima i blocchi scorrevano dal basso mentre il cubo era ancora in volo. */
 html.compose [data-boot] { animation: none; }
 html.compose .container :is(.site-domain, .profile-pic-container, .profile-id, .sidebar-contacts, nav[data-boot], .oracle,
-  .hero-copy-shell, .ticker-wrapper, .featured, .system, [data-boot="projects"], .bio-block,
+  .hero-copy-shell, .ticker-wrapper, .featured, [data-boot="projects"], .bio-block,
   .display-header, .display-section, .tech-grid-section, .other-section) {
   animation: compose-in .3s cubic-bezier(.2, .8, .2, 1) var(--d, 0ms) both;
 }
