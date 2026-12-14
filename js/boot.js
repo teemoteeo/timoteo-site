@@ -40,7 +40,7 @@
   // risoluzione): il segnaposto da 340px ingrandito era sgranato. Il segnaposto resta se three.js tarda.
   const RAMP = '.:-=+*#%@';
   const PAL = [[245, 245, 245], [229, 57, 53], [239, 108, 0], [21, 101, 192], [67, 160, 71], [255, 214, 0]];   // js/rubik3d.js
-  const STEP0 = .15, RATIO = .86, BODY_IN = .3, MAT = 1.1;   // MAT: durata della materializzazione
+  const STEP0 = .06, RATIO = .9, BODY_IN = .15, MAT = .5;   // MAT: durata della materializzazione
   function asciiCube(target, img) {
     const cv = document.createElement('canvas'), x = cv.getContext('2d');
     cv.className = 'ci-ascii';
