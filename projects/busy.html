@@ -276,11 +276,6 @@ b.green{color:var(--green);font-weight:500} b.red{color:var(--red);font-weight:5
 .bz-dl span{font-size:10.5px;color:var(--fg-muted)}
 .bz-cmd{display:block;margin-top:6px;padding:8px 12px;background:var(--bg2);border:1px solid var(--border);border-radius:3px;font-size:11.5px;color:var(--fg);white-space:pre-wrap;overflow-wrap:anywhere}
 .pj-points a{color:var(--teal);text-decoration:none} .pj-points a:hover{text-decoration:underline}
-#bz-copy{margin:0 6px}
-.bz-prompt{display:inline}
-.bz-prompt summary{display:inline;cursor:pointer;color:var(--teal);font-size:11px}
-.bz-prompt[open]{display:block}
-.bz-prompt .bz-cmd{color:var(--fg-dim);margin-top:8px}
   </style>
 </head>
 <body>
@@ -335,16 +330,7 @@ b.green{color:var(--green);font-weight:500} b.red{color:var(--red);font-weight:5
         <li><b>Install:</b> open the zip and drag <code>BUSY.app</code> into Applications.</li>
         <li><b>First launch:</b> BUSY isn't signed with a paid Apple Developer certificate, so macOS blocks it the first time. On macOS 15 and 26, open it once, then go to System Settings → Privacy &amp; Security, scroll down and click <b>Open Anyway</b>. On macOS 14, right-click the app → Open → Open. Or, in Terminal:<code class="bz-cmd">xattr -dr com.apple.quarantine /Applications/BUSY.app</code></li>
         <li><b>Permissions:</b> it only asks to control your browser, to read the domain of the active tab (revoke it in Privacy &amp; Security → Automation). Your activity stays in <code>~/Library/Application Support/BUSY</code>; the only network request fetches a site's icon from that site.</li>
-        <li><b>Is it safe?</b> Scan the zip on <a href="https://www.virustotal.com/gui/home/upload" target="_blank" rel="noopener">VirusTotal</a>. Check the code: upload the <a href="https://github.com/teemoteeo/BUSY/archive/55e9fa9.zip">source of this exact version</a> to Claude, ChatGPT or any model that reads files, with this prompt:
-          <button class="viz-btn" id="bz-copy" type="button">copy prompt</button>
-          <details class="bz-prompt"><summary>read it</summary><code class="bz-cmd" id="bz-prompt-text">I'm about to install a macOS app called BUSY, made by a developer I don't know. The attached zip is its full source code. Act as a skeptical security reviewer: don't assume it's safe, and look for anything that could harm me or my privacy.
-
-1. List every network request the code makes: the destination, when it happens, and exactly what data is sent.
-2. List every file it reads or writes, every permission it asks macOS for, and every entitlement in the project.
-3. Check whether it runs shell commands, downloads or executes code, records keystrokes, screen content, passwords, messages or full browsing history, or sends anything to the developer.
-4. Point out any obfuscated, hidden, unused or suspicious code, and anything that doesn't match what the app claims to do (measure time spent on apps and websites, stored locally).
-
-Quote the file and line for every finding. If you can't verify something from the code, say so instead of guessing. End with a one-line verdict: safe to install, safe with caveats, or don't install, and why.</code></details></li>
+        <li><b>Is it safe?</b> Scan the zip on <a href="https://www.virustotal.com/gui/home/upload" target="_blank" rel="noopener">VirusTotal</a>.</li>
         <li><b>Uninstall:</b> delete the app and <code>~/Library/Application Support/BUSY</code>.</li>
       </ul>
     </section>
@@ -354,10 +340,6 @@ Quote the file and line for every finding. If you can't verify something from th
       <ul class="pj-points"><li><b>Classification:</b> on every app switch the active app is matched by bundle ID. For Safari, Chrome and Arc it reads the URL of the active tab through AppleScript every 2.5 seconds and keeps only the domain, subdomains included.</li><li><b>Pauses:</b> after 5 minutes without input, and during sleep, shutdown or user switch, tracking stops on its own, so idle time never counts as either colour.</li><li><b>Recap:</b> day, week, month and year, with a red/green timeline of active time only and a top 10 of apps and sites. Any entry opens its own stats.</li><li><b>Rules:</b> mark installed apps green or red, add a site by pasting a link. Changes apply instantly, past included, because the recap recolours the stored history with the current rules every time.</li><li><b>Local only:</b> one SQLite file and one <code>rules.json</code> in Application Support. Your activity never leaves the Mac; the only network request fetches a site's icon from that same site.</li><li><b>Native:</b> the menu bar switch is an <code>NSStatusItem</code> animated with Core Animation; the window uses the Liquid Glass sidebar on macOS 26 and still runs on macOS 14, Apple Silicon and Intel.</li></ul>
     </section>
 
-    <a class="pj-repo" href="https://github.com/teemoteeo/BUSY" target="_blank" rel="noopener">
-      <b>view source on github ↗</b><span>teemoteeo/BUSY</span>
-    </a>
-
     <nav class="pj-nav">
       <a href="footprint.html">← digital footprint</a>
       <a href="../index.html">cd ~ →</a>
@@ -365,12 +347,6 @@ Quote the file and line for every finding. If you can't verify something from th
   </main>
 
   <script src="../js/projects/busy.js?v=20261003i"></script>
-  <script>
-    document.getElementById('bz-copy').onclick = e => {
-      navigator.clipboard.writeText(document.getElementById('bz-prompt-text').textContent)
-        .then(() => { e.target.textContent = 'copied'; setTimeout(() => { e.target.textContent = 'copy prompt'; }, 1500); });
-    };
-  </script>
   <script src="../js/theme.js?v=20261120c"></script>
   <script src="../js/space.js?v=20261118a"></script>
 </body>
